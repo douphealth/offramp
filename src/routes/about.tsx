@@ -1,17 +1,17 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { edition, reviewedCount, services } from "@/lib/services";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { databaseConnected } from "@/lib/backend";
+import { REVIEW_DAYS, comparedCount, edition, lastRead, latestComparison, longDate, reviewStatus, services } from "@/lib/services";
+import { breadcrumb, pageHead } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "Methodology — how Offramp verifies routes" },
-      { name: "description", content: "How Offramp classifies cancellation routes, reviews official sources and keeps claims checkable." },
-      { property: "og:title", content: "Methodology — how Offramp verifies routes" },
-      { property: "og:description", content: "Direct routes, not false promises." },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/about",
+      title: "Methodology: how Offramp checks cancellation routes",
+      description: "What the source labels mean, when each guide was compared with the provider's official page, what was never tested, and who approves a change.",
+      type: "article",
+      jsonLd: [breadcrumb([["Directory", "/"], ["Methodology", "/about"]])],
+    }),
   component: About,
 });
 
@@ -29,7 +29,7 @@ function About() {
       <p className="mt-6 text-lg text-muted-foreground">Offramp catalogs provider-owned subscription management and cancellation information. There is no account connection, refund service, browser bypass, or ability to cancel on your behalf. Visiting a page never means your plan is canceled — the provider's confirmation does.</p>
       <div className="mt-10 grid grid-cols-2 gap-4">
         <div className="rounded-lg border border-ink bg-card p-5"><p className="text-4xl font-extrabold text-primary">{services.length}</p><p className="font-mono text-xs uppercase">source-linked guides</p></div>
-        <div className="rounded-lg border border-ink bg-card p-5"><p className="text-4xl font-extrabold text-primary">{reviewedCount}</p><p className="font-mono text-xs uppercase">imported source reviews</p></div>
+        <div className="rounded-lg border border-ink bg-card p-5"><p className="text-4xl font-extrabold text-primary">{comparedCount}</p><p className="font-mono text-xs uppercase">compared with the official page</p></div>
       </div>
       <h2 className="mt-14 text-2xl font-extrabold">Three route classifications</h2>
       <div className="mt-4 space-y-3">
@@ -41,13 +41,20 @@ function About() {
         ))}
       </div>
       <h2 className="mt-14 text-2xl font-extrabold">Source-linked, not independently verified</h2>
-      <p className="mt-4 text-muted-foreground">“Imported source review” means the original edition recorded an official-source check and date. It does not mean we repeated the review, tested a signed-in flow, or verified every plan. Reference-only guides have no recorded editorial review. Reviews older than 90 days need re-review. Automated URL checks and source-text comparisons are separate; blocked pages and dynamic text require human inspection.</p>
-      <h2 className="mt-10 text-2xl font-extrabold">Corrections & accountability</h2><p className="mt-3 text-muted-foreground">Issue reports enter a private queue. Evidence alerts never automatically rewrite instructions. A human must compare official sources, approve a change and record the review date before the source-controlled edition changes. Reviewer identities and a named publisher have not been supplied for the imported edition; those remain launch requirements. No universal fee, refund or notice-period claims are made.</p>
+      <p className="mt-4 text-muted-foreground">Each guide carries one of four labels. None of them means that somebody signed in and cancelled a plan.</p>
+      <dl className="mt-4 space-y-3 text-muted-foreground">
+        <div><dt className="font-bold text-foreground">Compared with official page</dt><dd>The text of the provider’s page was read with software help and the steps were matched with it. The last comparison was on {longDate(latestComparison)}.</dd></div>
+        <div><dt className="font-bold text-foreground">Imported source review</dt><dd>The first edition recorded a check and its date. The page could not be read again, usually because the provider blocks automated reading.</dd></div>
+        <div><dt className="font-bold text-foreground">Needs re-review</dt><dd>The last reading is more than {REVIEW_DAYS} days old.</dd></div>
+        <div><dt className="font-bold text-foreground">Reference only</dt><dd>No reading of the steps is recorded. Use the official link.</dd></div>
+      </dl>
+      <h2 className="mt-10 text-2xl font-extrabold">Corrections & accountability</h2><p className="mt-3 text-muted-foreground">{databaseConnected() ? "Issue reports enter a private queue. " : "The report form is switched off at the moment. "}Evidence alerts never automatically rewrite instructions. A person must approve a change before it is published. No reviewer or publisher is named yet. No universal fee, refund or notice-period claims are made.</p>
+      <h2 className="mt-10 text-2xl font-extrabold">Every guide and its source</h2>
       <ul className="mt-4 divide-y divide-border rounded-lg border border-ink bg-card">
         {services.map((s) => (
-          <li key={s.id} className="flex items-center justify-between gap-4 px-5 py-3 text-sm">
-            <span className="font-semibold">{s.name}</span>
-            <a href={s.source} target="_blank" rel="noopener noreferrer" className="truncate text-right text-primary underline">{s.source_title}</a>
+          <li key={s.id} className="grid gap-1 px-5 py-3 text-sm sm:grid-cols-2 sm:gap-4">
+            <span><Link to="/cancel/$id" params={{ id: s.id }} className="font-semibold underline decoration-border underline-offset-4">{s.name}</Link><span className="mt-1 block text-xs text-muted-foreground">{reviewStatus(s)}{lastRead(s) ? `, ${longDate(lastRead(s))}` : ""}</span></span>
+            <a href={s.source} target="_blank" rel="noopener noreferrer" className="break-words text-primary underline sm:text-right">{s.source_title}</a>
           </li>
         ))}
       </ul>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { MessageSquare, Send, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { databaseConnected } from '@/lib/backend';
 import { submitFeedback } from '@/lib/submissions.functions';
 import type { Submission } from '@/lib/submissions';
 export function Feedback({ kind, serviceId, initial = '' }: { kind: 'issue' | 'request'; serviceId?: string; initial?: string }) {
@@ -9,9 +10,10 @@ export function Feedback({ kind, serviceId, initial = '' }: { kind: 'issue' | 'r
   const [message, setMessage] = useState(initial);
   const [state, setState] = useState('');
   const send = useServerFn(submitFeedback);
+  if (!databaseConnected()) return <p className="mt-4 text-sm text-muted-foreground">{kind === 'issue' ? 'The report form is switched off at the moment.' : 'Requests for new guides cannot be sent at the moment.'}</p>;
   return <div className="mt-4">
     <Button variant="outline" onClick={() => setOpen(!open)} aria-expanded={open}><MessageSquare />{kind === 'issue' ? 'Report an issue' : 'Request a service'}</Button>
-    {open && <form className="mt-4 space-y-3" onSubmit={async e => { e.preventDefault(); setState('Sending'); try { await send({ data: { kind, service_id: serviceId, message } }); setState('Sent — thank you. Your message is awaiting review.'); } catch (error) { setState(error instanceof Error ? error.message : 'Please try again.'); } }}>
+    {open && <form className="mt-4 space-y-3" onSubmit={async e => { e.preventDefault(); setState('Sending'); try { await send({ data: { kind, service_id: serviceId, message } }); setState('Sent — thank you. Your message is awaiting review.'); } catch (error) { console.error(error); setState('The message could not be sent. Please try again later.'); } }}>
       <label className="block text-sm font-semibold" htmlFor={`feedback-${serviceId || kind}`}>{kind === 'issue' ? 'What changed or went wrong?' : 'Which service is missing?'}</label>
       <textarea id={`feedback-${serviceId || kind}`} required minLength={5} maxLength={2000} value={message} onChange={e => setMessage(e.target.value)} className="min-h-24 w-full rounded-md border border-border bg-card p-3" />
       <p className="text-xs text-muted-foreground">Do not include passwords, account numbers, receipts, or financial documents. No reply address is collected.</p>

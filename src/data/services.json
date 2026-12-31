@@ -34,7 +34,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "spotify",
@@ -50,7 +51,7 @@
       "source_title": "How to cancel Premium plans — Spotify Support",
       "steps": [
         "Sign in with the Spotify account that owns Premium and open its account page.",
-        "Under Your plan or Manage your plan, select Cancel plan.",
+        "Go to Manage your plan and select Cancel subscription.",
         "Continue until the confirmation message is shown, then review the plan status."
       ],
       "caution": "If there is no change/cancel option, a mobile or internet provider may manage billing. Plan members of Duo or Family cannot cancel the plan for its manager.",
@@ -68,7 +69,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "adobe",
@@ -103,7 +105,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "amazon-prime",
@@ -136,7 +139,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "prime-video",
@@ -220,7 +224,7 @@
       "source_title": "YouTube Help — Cancel YouTube Premium or Music Premium",
       "steps": [
         "Sign in and open YouTube Paid memberships.",
-        "Select Manage membership → Deactivate → Continue to cancel.",
+        "Select the membership you want to end, then Continue to cancel.",
         "Choose a reason and select Yes, cancel; verify the updated status."
       ],
       "caution": "Check the actual billing owner. Apple-purchased memberships require Apple cancellation; Google Play purchases can require Google Play cancellation. YouTube says membership benefits normally continue through the paid term.",
@@ -238,7 +242,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "hulu",
@@ -308,7 +313,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "apple-subscriptions",
@@ -340,7 +346,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "google-play",
@@ -372,7 +379,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "microsoft-365",
@@ -407,7 +415,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "xbox-game-pass",
@@ -440,7 +449,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "canva",
@@ -509,7 +519,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "zoom",
@@ -525,8 +536,8 @@
       "source_title": "Zoom Support — Canceling your Zoom subscription",
       "steps": [
         "Sign in as a billing-authorized Zoom owner or admin.",
-        "Open your profile → Plans and billing; find the active plan.",
-        "Cancel add-ons first if required, then choose Cancel Plan and confirm."
+        "Open your profile menu → Plans and billing, find the plan and click Manage.",
+        "If the account has add-ons, cancel those first. Then choose Cancel plan and confirm."
       ],
       "caution": "Zoom uses two billing portal layouts. Account owner/admin billing rights are required; cancel add-ons before the base plan. App Store/Google Play purchases and some sales contracts require a different cancellation path. Back up cloud recordings before plan expiration.",
       "after": "Zoom says its plan status will show pending cancellation and an email should confirm the change.",
@@ -542,7 +553,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "audible",
@@ -554,7 +566,7 @@
       "route": "https://www.audible.com/account/membership/cancel/show-offers",
       "route_label": "Open Audible cancellation flow (US)",
       "route_kind": "direct",
-      "source": "https://help.audible.com/s/article/cancel-membership?language=en_US",
+      "source": "https://www.audible.com/help/article/cancel-membership",
       "source_title": "Audible Help — Cancel membership",
       "steps": [
         "Sign in to the Audible marketplace that bills your membership.",
@@ -577,7 +589,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_link_updated_on": "2026-12-31"
     },
     {
       "id": "patreon",
@@ -688,7 +701,7 @@
       "mark": "N",
       "color": "#1A1918",
       "aliases": "notion plus business workspace billing",
-      "route": "https://www.notion.so/",
+      "route": "https://www.notion.com/",
       "route_label": "Open Notion workspace",
       "route_kind": "account",
       "source": "https://www.notion.com/help/upgrade-or-downgrade-your-plan",
@@ -713,7 +726,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "chatgpt",
@@ -747,7 +761,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "evernote",
@@ -815,7 +830,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "roku",
@@ -848,7 +864,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "paypal",
@@ -880,7 +897,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "headspace",
@@ -889,7 +907,7 @@
       "mark": "H",
       "color": "#F47C42",
       "aliases": "headspace meditation mindfulness app subscription",
-      "route": "https://www.headspace.com/subscription/manage",
+      "route": "https://my.headspace.com/profile/subscription/manage",
       "route_label": "Open Headspace subscription management",
       "route_kind": "direct",
       "source": "https://help.headspace.com/hc/en-us/articles/115008364988-How-do-I-cancel-my-subscription",
@@ -949,7 +967,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "grammarly",
@@ -961,7 +980,7 @@
       "route": "https://account.grammarly.com/subscription",
       "route_label": "Open subscription settings",
       "route_kind": "direct",
-      "source": "https://support.grammarly.com/hc/en-us/articles/115000090172-How-do-I-cancel-my-subscription",
+      "source": "https://support.grammarly.com/hc/en-us/articles/115000090172-How-to-cancel-your-subscription",
       "source_title": "Grammarly Support — How do I cancel my subscription?",
       "steps": [
         "Sign in to the Grammarly account that pays for the plan.",
@@ -982,7 +1001,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "strava",
@@ -1016,7 +1036,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "google-one",
@@ -1049,7 +1070,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "midjourney",
@@ -1113,7 +1135,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "figma",
@@ -1145,7 +1168,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "youtube-tv",
@@ -1177,7 +1201,8 @@
       "refund_note": "Refund policy not individually determined for this route; check your contract and the official billing provider before assuming eligibility.",
       "friction_flags": [],
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "ant1-plus",
@@ -1189,12 +1214,12 @@
       "route": "https://www.antennaplus.gr/",
       "route_label": "Open ANT1+ website",
       "route_kind": "account",
-      "source": "https://help.antennaplus.gr/modern-kb-faq/",
-      "source_title": "ANT1+ — Subscription cancellation FAQ",
+      "source": "https://help.antennaplus.gr/kb/%CF%80%CF%8E%CF%82-%CE%BC%CF%80%CE%BF%CF%81%CF%8E-%CE%BD%CE%B1-%CE%B1%CE%BA%CF%85%CF%81%CF%8E%CF%83%CF%89-%CF%84%CE%B7-%CF%83%CF%85%CE%BD%CE%B4%CF%81%CE%BF%CE%BC%CE%AE-%CE%BC%CE%BF%CF%85-%CE%AE-%CE%BD/",
+      "source_title": "ANT1+ help center — How do I cancel my subscription?",
       "steps": [
         "Sign in to antennaplus.gr, select the administrator profile, then open My Account.",
-        "Within My Plan, choose the cancellation option, complete the reason prompt and decline any optional retention offer.",
-        "Confirm cancellation on the final page and verify the plan displays its paid-through date."
+        "Under My Plan (Το πρόγραμμά μου) choose «Θέλω να ακυρώσω τη συνδρομή μου», pick a reason and press Υποβολή. If an offer appears, choose «Δεν ενδιαφέρομαι».",
+        "On the next page confirm with the «Ακύρωση συνδρομής» button and check that the plan shows its end date."
       ],
       "caution": "The help center shows a retention-offer step in some flows. Do not mistake clicking past an offer for cancellation. DAZN add-ons can have a separate control.",
       "after": "The provider says already-paid access continues through the current period.",
@@ -1212,7 +1237,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "wolt-plus-gr",
@@ -1220,7 +1246,7 @@
       "category": "Shopping",
       "mark": "W+",
       "color": "#10A7BC",
-      "aliases": "wolt plus Greece delivery Ελλάδα συνδρομή",
+      "aliases": "wolt plus Greece delivery Ελλάδα συνδρομή βολτ",
       "route": "https://wolt.com/",
       "route_label": "Open Wolt and sign in",
       "route_kind": "account",
@@ -1228,7 +1254,7 @@
       "source_title": "Wolt Greece — Wolt+ membership and cancellation",
       "steps": [
         "Open the Wolt app or website with the account holding your Wolt+ membership.",
-        "Open your profile, choose Wolt+, and use its membership management/cancellation control.",
+        "Open your profile, choose Wolt+ and manage or cancel the membership there.",
         "Check the next billing date and that the app shows renewal is disabled; contact Wolt support if the control is unavailable."
       ],
       "caution": "Check the billing calendar: the service says a trial should be canceled before it ends to avoid an automatic payment. Terms vary by account and promotion.",
@@ -1247,7 +1273,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "efood-pro",
@@ -1255,7 +1282,7 @@
       "category": "Shopping",
       "mark": "ef",
       "color": "#FF5A1F",
-      "aliases": "efood pro delivery Greece ελληνικά",
+      "aliases": "efood pro delivery Greece ελληνικά ιφουντ",
       "route": "https://www.e-food.gr/",
       "route_label": "Open efood",
       "route_kind": "account",
@@ -1282,7 +1309,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "nova-gr",
@@ -1290,7 +1318,7 @@
       "category": "Telecom",
       "mark": "N",
       "color": "#6D3BC5",
-      "aliases": "nova Greece eon συμβόλαιο διακοπή σύνδεσης internet tv",
+      "aliases": "nova Greece eon συμβόλαιο διακοπή σύνδεσης internet tv νοβα",
       "route": "https://nova.gr/eksipiretisi-pelatwn/simvolea-ipiresies/pws-mporw-na-diakopsw-th-syndesh-mou",
       "route_label": "Open Nova disconnection help",
       "route_kind": "help",
@@ -1318,7 +1346,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "uber-one",
@@ -1327,18 +1356,18 @@
       "mark": "U1",
       "color": "#111111",
       "aliases": "uber one rides delivery eats membership",
-      "route": "https://help.uber.com/en/riders/article/how-do-i-cancel-your-uber-one-membership?nodeId=2748c138-d8b9-49a7-b6ee-3e2bb07bae28",
+      "route": "https://help.uber.com/en/riders/article/how-do-i-cancel-my-uber-one-membership?nodeId=2748c138-d8b9-49a7-b6ee-3e2bb07bae28",
       "route_label": "Open Uber One instructions",
       "route_kind": "help",
-      "source": "https://help.uber.com/en/riders/article/how-do-i-cancel-your-uber-one-membership?nodeId=2748c138-d8b9-49a7-b6ee-3e2bb07bae28",
-      "source_title": "Uber Help — Cancel Uber One membership",
+      "source": "https://help.uber.com/en/riders/article/how-do-i-cancel-my-uber-one-membership?nodeId=2748c138-d8b9-49a7-b6ee-3e2bb07bae28",
+      "source_title": "Uber Help — How do I cancel my Uber One membership?",
       "steps": [
         "Open the Uber app, select Account and then Uber One.",
         "Choose Manage Membership, then End Membership.",
         "Follow the confirmation prompts and verify renewal status in your Uber One account."
       ],
-      "caution": "Uber documents market-specific cancellation deadlines. One official US guide says to cancel at least 48 hours before renewal or contact support; check your region-specific terms.",
-      "after": "Confirm the paid-through date or trial end state in the Uber app.",
+      "caution": "Uber says to cancel at least 48 hours before the billing date to avoid the next charge; closer to renewal, contact support. Deadlines can differ by country, so check the terms shown in your app.",
+      "after": "Uber says benefits last until the end of the current billing period. Free trials and paused memberships lose them immediately.",
       "billing": [
         "direct",
         "partner"
@@ -1354,7 +1383,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "calm",
@@ -1403,8 +1433,8 @@
       "route": "https://www.crunchyroll.com/",
       "route_label": "Open Crunchyroll",
       "route_kind": "account",
-      "source": "https://help.crunchyroll.com/hc/en-us/articles/17931128982164-How-do-I-cancel-my-membership",
-      "source_title": "Crunchyroll — How to cancel a membership",
+      "source": "https://help.crunchyroll.com/hc/en-us/articles/46070271612820-How-can-I-cancel-my-Premium-Membership",
+      "source_title": "Crunchyroll — How can I cancel my Premium Membership?",
       "steps": [
         "Log in and open Settings → Membership Info to identify who bills your account.",
         "If directly billed, select Cancel Subscription and then No thanks, Finish Cancellation; otherwise open the original payment platform.",
@@ -1430,7 +1460,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_link_updated_on": "2026-12-31"
     },
     {
       "id": "scribd",
@@ -1466,7 +1497,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "etsy-plus",
@@ -1500,7 +1532,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "youtube-music",
@@ -1537,7 +1570,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "tinder",
@@ -1609,7 +1643,8 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "ant1-dazn",
@@ -1621,14 +1656,14 @@
       "route": "https://www.antennaplus.gr/",
       "route_label": "Open ANT1+ account",
       "route_kind": "account",
-      "source": "https://help.antennaplus.gr/kb/%CF%80%CF%8E%CF%82-%CE%BC%CF%80%CE%BF%CF%81%CF%8E-%CE%BD%CE%B1-%CE%B1%CE%BA%CF%85%CF%81%CE%8E%CF%83%CF%89-%CF%84%CE%B7%CE%BD-%CF%83%CF%85%CE%BD%CE%B4%CF%81%CE%BF%CE%BC%CE%AE-%CE%BC%CE%BF%CF%85-%CF%83/",
+      "source": "https://help.antennaplus.gr/kb/%CF%80%CF%8E%CF%82-%CE%BC%CF%80%CE%BF%CF%81%CF%8E-%CE%BD%CE%B1-%CE%B1%CE%BA%CF%85%CF%81%CF%8E%CF%83%CF%89-%CF%84%CE%B7%CE%BD-%CF%83%CF%85%CE%BD%CE%B4%CF%81%CE%BF%CE%BC%CE%AE-%CE%BC%CE%BF%CF%85-%CF%83/",
       "source_title": "ANT1+ — Cancel DAZN add-on",
       "steps": [
         "Sign in to the ANT1+ administrator profile on the service website.",
-        "Open My Account and choose the DAZN subscription cancellation option.",
+        "Open My Account (Ο λογαριασμός μου) and choose «Θέλω να ακυρώσω την συνδρομή μου στο DAZN».",
         "Verify the request has been scheduled; check whether you intend to keep or cancel the underlying ANT1+ subscription."
       ],
-      "caution": "This page covers DAZN obtained through ANT1+, not a directly billed DAZN account. According to ANT1+ documentation, cancelling the base ANT1+ plan can also cancel the DAZN add-on.",
+      "caution": "This page covers DAZN obtained through ANT1+, not a directly billed DAZN account. ANT1+ says that cancelling the base ANT1+ plan also cancels the DAZN add-on.",
       "after": "The add-on cancellation is scheduled; check the applicable end date in ANT1+.",
       "billing": [
         "direct"
@@ -1644,26 +1679,27 @@
       "source_review_state": "checked",
       "source_checked_on": "2026-11-01",
       "clicks_observed": null,
-      "authenticated_flow_tested": false
+      "authenticated_flow_tested": false,
+      "source_compared_on": "2026-12-31"
     },
     {
       "id": "cosmote-tv",
-      "name": "COSMOTE TV (Greece)",
+      "name": "MagentaTV (formerly COSMOTE TV)",
       "category": "Streaming",
-      "mark": "CT",
+      "mark": "M",
       "color": "#1C88C8",
-      "aliases": "cosmote tv streaming sports greece greek",
-      "route": "https://www.cosmotetv.gr/",
+      "aliases": "magentatv magenta tv cosmote tv κοσμοτε telekom streaming sports greece greek",
+      "route": "https://www.magentatv.gr/",
       "route_label": "Open COSMOTE TV official site",
       "route_kind": "help",
-      "source": "https://www.cosmotetv.gr/",
-      "source_title": "COSMOTE TV official account and service portal",
+      "source": "https://www.magentatv.gr/",
+      "source_title": "MagentaTV (πρώην COSMOTE TV) — official website",
       "steps": [
         "Identify whether your plan is a streaming-only subscription, a bundled telecom plan, or a third-party purchase.",
-        "Use the contract and official COSMOTE support/account portal to request the correct cancellation procedure; do not assume that removing the app ends the contract.",
+        "Use the contract and the provider's official support or account portal to request the correct cancellation procedure; do not assume that removing the app ends the contract.",
         "Confirm any minimum term, equipment return or early-termination conditions and retain written termination confirmation."
       ],
-      "caution": "A precise self-service cancellation menu could not be corroborated from an official page during this review. This entry deliberately links to the official provider portal instead of inventing steps.",
+      "caution": "COSMOTE TV is now called MagentaTV. No precise self-service cancellation menu could be read on an official page, so this entry links to the provider's own site instead of inventing steps.",
       "after": "Provider-specific termination and access rules must be confirmed directly.",
       "billing": [
         "direct",

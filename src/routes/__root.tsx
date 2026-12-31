@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/site";
 
+const FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -82,12 +84,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Offramp — Subscription cancellation directory" },
-      { name: "description", content: "Source-linked, official routes to cancel 49 subscriptions." },
-      { property: "og:title", content: "Offramp — Subscription cancellation directory" },
-      { property: "og:description", content: "Source-linked, official routes to cancel 49 subscriptions." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#007459" },
+      { title: "Offramp: subscription cancellation directory" },
     ],
     links: [
       {
@@ -97,8 +95,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap" },
     ],
+    // A stylesheet added by script does not hold up the first paint; styles.css has fallbacks of the same width.
+    scripts: [{ children: `var f=document.createElement("link");f.rel="stylesheet";f.href=${JSON.stringify(FONTS)};document.head.appendChild(f)` }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -111,6 +110,9 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <noscript>
+          <link rel="stylesheet" href={FONTS} />
+        </noscript>
       </head>
       <body>
         {children}
@@ -126,8 +128,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-3 focus:text-primary-foreground">Skip to content</a>
       <SiteHeader />
-      <main className="min-h-[70vh]"><Outlet /></main>
+      <main id="main" className="min-h-[70vh]"><Outlet /></main>
       <SiteFooter />
     </QueryClientProvider>
   );

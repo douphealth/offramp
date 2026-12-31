@@ -3,3 +3,5 @@ Allow: /
 Disallow: /api/
 Disallow: /_serverFn/
 Disallow: /*?*
+
+Sitemap: https://offramp-xkm.pages.dev/sitemap.xml
