@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useEffect, useRef } from "react";
 import { Search, X, SlidersHorizontal, ArrowUpRight, ArrowDown, Bookmark, ShieldCheck, LockKeyhole, Music2, Tv, Dumbbell, Smartphone, Sparkles, Layers } from "lucide-react";
-import { categories, filterServices, services, slugify, reviewedCount, type RouteKind } from "@/lib/services";
+import { categories, comparedCount, filterServices, latestComparison, longDate, services, slugify, type RouteKind } from "@/lib/services";
+import { SITE_ORIGIN, pageHead } from "@/lib/site";
 import { ServiceCard } from "@/components/site";
 import { useSaved } from "@/lib/saved";
 import { Button } from "@/components/ui/button";
@@ -10,16 +11,13 @@ import { trackExit } from "@/lib/analytics";
 import exitScene from "@/assets/offramp-exit-scene.jpg";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Offramp — Official subscription cancellation guidance" },
-      { name: "description", content: "Search 49 source-linked cancellation guides for Netflix, Spotify, ChatGPT, Greek telecoms and more. No logins, no bypasses." },
-      { property: "og:title", content: "Offramp — Official subscription cancellation guidance" },
-      { property: "og:description", content: "Source-linked cancellation routes, step-by-step guides and a cost calculator." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      path: "/",
+      title: "How to cancel a subscription: official links and steps | Offramp",
+      description: `${services.length} cancellation guides for Netflix, Spotify, ChatGPT, Greek telecoms and more. Choose who bills you, follow the steps and open the official page. No logins.`,
+      jsonLd: [{ "@type": "WebSite", "@id": `${SITE_ORIGIN}/#website`, name: "Offramp", url: `${SITE_ORIGIN}/`, inLanguage: "en", description: "Source-linked guides to cancelling subscriptions." }],
+    }),
   component: Index,
 });
 
@@ -44,6 +42,8 @@ function Index() {
 
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
+      // "/" must stay a normal character while someone types in a form.
+      if (e.key === "/" && (e.target as HTMLElement | null)?.closest?.("input, textarea, select")) return;
       if ((e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) && document.activeElement !== input.current) {
         e.preventDefault(); input.current?.focus();
       }
@@ -87,7 +87,7 @@ function Index() {
               <Button size="icon" variant="ghost" onClick={() => setQ("")} aria-label="Clear search" className="mr-4"><X /></Button>
             ) : null}
           </label>
-          <div className="rise mt-3 flex flex-wrap items-center gap-1 text-xs text-muted-foreground" style={{ animationDelay: '220ms' }}><span className="mr-1">Popular:</span>{['Netflix', 'Spotify', 'ChatGPT'].map(name => <Button key={name} variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={() => { setQ(name); input.current?.focus(); }}>{name}<ArrowUpRight className="h-3 w-3" /></Button>)}</div>
+          <div className="rise mt-3 flex flex-wrap items-center gap-1 text-xs text-muted-foreground" style={{ animationDelay: '220ms' }}><span className="mr-1">Try:</span>{['Netflix', 'Spotify', 'ChatGPT'].map(name => <Button key={name} variant="ghost" size="sm" className="h-11 px-2 text-xs sm:h-7" onClick={() => { setQ(name); input.current?.focus(); }}>{name}<ArrowUpRight className="h-3 w-3" /></Button>)}</div>
           <div className="rise mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground"><span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-primary" />Official source links</span><span className="inline-flex items-center gap-1.5"><LockKeyhole className="h-4 w-4 text-primary" />No logins needed</span></div>
         </div>
       </section>
@@ -95,8 +95,8 @@ function Index() {
       <section className="border-b border-border bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-6 px-5 py-6 md:grid-cols-[1fr_1fr_2fr]">
           <div className="flex items-center gap-3"><span className="text-3xl font-bold text-accent">{String(services.length).padStart(2, '0')}</span><span className="text-xs">Cancellation<br />guides</span></div>
-          <div className="flex items-center gap-3"><span className="text-3xl font-bold text-accent">{String(reviewedCount).padStart(2, '0')}</span><span className="text-xs">Imported<br />source reviews</span></div>
-          <Link to="/about" className="col-span-2 flex items-center justify-between gap-4 border-t border-ink-foreground/20 pt-4 text-xs text-ink-foreground/75 md:col-span-1 md:border-l md:border-t-0 md:pl-6 md:pt-0"><span>Clear sources. Honest limits.<br /><span className="mt-1 inline-block">No signed-in cancellation flows have been tested.</span></span><ArrowUpRight className="h-5 w-5 shrink-0 text-accent" /></Link>
+          <div className="flex items-center gap-3"><span className="text-3xl font-bold text-accent">{String(comparedCount).padStart(2, '0')}</span><span className="text-xs">Compared with the<br />official page</span></div>
+          <Link to="/about" className="col-span-2 flex items-center justify-between gap-4 border-t border-ink-foreground/20 pt-4 text-xs text-ink-foreground/75 md:col-span-1 md:border-l md:border-t-0 md:pl-6 md:pt-0"><span>Clear sources. Honest limits.<br /><span className="mt-1 inline-block">Last comparison: {longDate(latestComparison)}. No signed-in cancellation flows have been tested.</span></span><ArrowUpRight className="h-5 w-5 shrink-0 text-accent" /></Link>
         </div>
       </section>
 
@@ -111,11 +111,11 @@ function Index() {
         <div className="mt-4 flex flex-wrap gap-2"><Button variant="outline" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}><SlidersHorizontal />More filters</Button><Button variant={onlySaved ? 'secondary' : 'outline'} aria-pressed={onlySaved} onClick={() => setOnlySaved(!onlySaved)}><Bookmark />Saved ({saved.length})</Button></div>
         {advanced && <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs">
           {kinds.map((k) => (
-            <Button key={k.id} onClick={() => setKind(k.id)} className={`rounded-md px-2.5 py-1 ${kind === k.id ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-secondary"}`}>{k.label}</Button>
+            <Button key={k.id} aria-pressed={kind === k.id} onClick={() => setKind(k.id)} className={`rounded-md px-2.5 py-1 ${kind === k.id ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-secondary"}`}>{k.label}</Button>
           ))}
           <span className="mx-2 h-4 w-px bg-border" />
           {(["all", "global", "greek"] as const).map((m) => (
-            <Button key={m} onClick={() => setMarket(m)} className={`rounded-md px-2.5 py-1 ${market === m ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-secondary"}`}>{m === "all" ? "Any market" : m === "greek" ? "Greece 🇬🇷" : "Region varies"}</Button>
+            <Button key={m} aria-pressed={market === m} onClick={() => setMarket(m)} className={`rounded-md px-2.5 py-1 ${market === m ? "bg-primary text-primary-foreground" : "bg-muted text-foreground hover:bg-secondary"}`}>{m === "all" ? "Any market" : m === "greek" ? "Greece 🇬🇷" : "Region varies"}</Button>
           ))}
           <span className="mx-2 h-4 w-px bg-border" />
 

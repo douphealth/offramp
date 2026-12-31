@@ -9,6 +9,11 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* Local stand-ins with the measured width and height of the web fonts, so text does not jump when those arrive. */
+@font-face { font-family: "Bricolage Local"; font-weight: 400 500; src: local("Arial"), local("Liberation Sans"); size-adjust: 105.4%; ascent-override: 89%; descent-override: 23.7%; line-gap-override: 0%; }
+@font-face { font-family: "Bricolage Local"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 98%; ascent-override: 95.6%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Local"; src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"); size-adjust: 100%; ascent-override: 100%; descent-override: 31.3%; line-gap-override: 0%; }
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -66,8 +71,8 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-scene: var(--scene);
   --shadow-home-card: var(--shadow-home-card);
-  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Bricolage Grotesque", "Bricolage Local", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Local", ui-monospace, monospace;
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
   --color-sidebar: var(--sidebar);
@@ -158,10 +163,19 @@
 @layer base { * { letter-spacing: 0 !important; } :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; } h1 { overflow-wrap: anywhere; } }
 @media (prefers-reduced-motion: reduce) { .card-lift { transition: none; } .card-lift:hover { transform: none; } * { scroll-behavior: auto !important; } }
 
+/* Finger-sized controls on touch screens. */
+@media (pointer: coarse) {
+  button, select, input:not([type="checkbox"]), summary { min-height: 44px; }
+  button { min-width: 44px; }
+  summary { padding-block: 10px; }
+  .footer-links a { display: inline-flex; min-height: 44px; align-items: center; }
+}
+
 /* Homepage presentation stays scoped; guide pages keep their existing layout. */
 .exit-hero { background: var(--scene); min-height: 620px; }
 .exit-scene { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); object-fit: cover; object-position: center; transform: translate(var(--scene-x, 0px), var(--scene-y, 0px)) scale(1.015); transition: transform 1.5s ease-out; }
 .exit-hero-content { padding-top: 58px; padding-bottom: 42px; }
+.exit-hero-content > p.text-primary { color: oklch(0.42 0.115 175); }
 .exit-title { font-size: 72px; line-height: 1.02; max-width: 700px; }
 .exit-status { width: 7px; height: 7px; background: var(--primary); border-radius: 50%; animation: status-pulse 3s ease-in-out infinite; }
 .exit-search { transition: box-shadow .25s, transform .25s; }
