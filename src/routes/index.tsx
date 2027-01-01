@@ -92,7 +92,7 @@ function Index() {
       <section className="border-b border-border bg-ink text-ink-foreground">
         <div className="mx-auto grid max-w-6xl grid-cols-2 items-center gap-6 px-5 py-6 md:grid-cols-[1fr_1fr_2fr]">
           <div className="flex items-center gap-3"><span className="text-3xl font-bold text-accent">{String(services.length).padStart(2, '0')}</span><span className="text-xs">Cancellation<br />guides</span></div>
-          <div className="flex items-center gap-3"><span className="text-3xl font-bold text-accent">{String(comparedCount).padStart(2, '0')}</span><span className="text-xs">Compared with the<br />official page</span></div>
+          <div className="flex items-center gap-3"><span className="text-3xl font-bold text-accent">{String(comparedCount).padStart(2, '0')}</span><span className="text-xs">Compared with the <br className="max-sm:hidden" />official page</span></div>
           <Link to="/about" className="col-span-2 flex items-center justify-between gap-4 border-t border-ink-foreground/20 pt-4 text-xs text-ink-foreground/75 md:col-span-1 md:border-l md:border-t-0 md:pl-6 md:pt-0"><span>Clear sources. Honest limits.<br /><span className="mt-1 inline-block">Last comparison: {longDate(latestComparison)}. No signed-in cancellation flows have been tested.</span></span><ArrowUpRight className="h-5 w-5 shrink-0 text-accent" /></Link>
         </div>
       </section>

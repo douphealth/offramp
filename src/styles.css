@@ -170,6 +170,20 @@
   summary { padding-block: 10px; }
   .footer-links a { display: inline-flex; min-height: 44px; align-items: center; }
 }
+/* Smaller links: 24px at least. In the base layer, so every bigger size set by a class wins. */
+@layer base {
+  @media (pointer: coarse) {
+    main a.inline-flex, article header a { display: inline-flex; min-height: 24px; align-items: center; }
+    main a.break-words { padding-block: 2px; }
+    main li a.underline:not(.break-words) { display: inline-block; padding-block: 2px; }
+  }
+}
+
+/* Small print on phones: notes, source lines and small buttons 14px; mono labels and badges keep 12px. */
+@media (max-width: 639px) {
+  .text-xs:not(.font-mono), section.font-mono.text-xs { font-size: 0.875rem; }
+  li .text-xs:not(.font-mono) { font-size: 0.8125rem; text-wrap: balance; }
+}
 
 /* Homepage presentation stays scoped; guide pages keep their existing layout. */
 .exit-hero { background: var(--scene); min-height: 620px; }

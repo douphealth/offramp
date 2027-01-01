@@ -69,7 +69,7 @@ function Stat({ label, v, big }: { label: string; v: string; big?: boolean }) {
   return (
     <div className="border-b border-ink-foreground/15 py-4 last:border-0">
       <p className="font-mono text-xs uppercase tracking-wider opacity-70">{label}</p>
-      <p className={`font-extrabold tabular-nums ${big ? "text-4xl text-primary" : "text-2xl"}`}>{v}</p>
+      <p className={`font-extrabold tabular-nums ${big ? "text-4xl text-chart-2" : "text-2xl"}`}>{v}</p>
     </div>
   );
 }
