@@ -7,7 +7,7 @@ export function Mark({ s, size = 'md' }: { s: Service; size?: 'md' | 'lg' }) {
   return <span aria-hidden className={`${size === 'lg' ? 'h-16 w-16 text-3xl' : 'h-11 w-11 text-lg'} inline-flex shrink-0 items-center justify-center rounded-lg bg-secondary font-bold text-foreground ring-1 ring-border`}>{s.mark}</span>;
 }
 export function KindBadge({ kind }: { kind: Service['route_kind'] }) {
-  return <span className="rounded-sm bg-secondary px-2 py-1 font-mono text-[10px] text-secondary-foreground">{routeKindLabel[kind]}</span>;
+  return <span className="rounded-sm bg-secondary px-2 py-1 font-mono text-xs text-secondary-foreground">{routeKindLabel[kind]}</span>;
 }
 export function ReviewBadge({ s }: { s: Service }) {
   return <Link to="/about" className="relative z-10 inline-flex items-center gap-1 text-xs text-muted-foreground underline decoration-border underline-offset-4" title="What this label means: a reading of the official page, not a signed-in test."><ShieldCheck className="h-3 w-3" />{reviewStatus(s)}</Link>;
@@ -15,7 +15,7 @@ export function ReviewBadge({ s }: { s: Service }) {
 export function ServiceCard({ s, saved, onToggle, i = 0 }: { s: Service; saved: boolean; onToggle: () => void; i?: number }) {
   return <article className="rise card-lift group relative flex flex-col rounded-lg border border-border bg-card p-5" style={{ animationDelay: `${Math.min(i,12) * 25}ms` }}>
     <div className="flex items-start justify-between gap-3"><Mark s={s} /><Button size="icon" variant="ghost" className="relative z-20" onClick={onToggle} aria-pressed={saved} aria-label={saved ? `Remove ${s.name} from saved` : `Save ${s.name}`} title={saved ? 'Remove saved guide' : 'Save guide'}>{saved ? <BookmarkCheck className="text-primary" /> : <Bookmark />}</Button></div>
-    <h3 className="mt-4 text-xl font-bold">{s.name}</h3><p className="mt-1 font-mono text-[11px] text-muted-foreground">{s.category} · {scopeLabel(s)}</p>
+    <h3 className="mt-4 text-xl font-bold">{s.name}</h3><p className="mt-1 font-mono text-xs text-muted-foreground xl:text-[11px]">{s.category} · {scopeLabel(s)}</p>
     <p className="mt-3 text-sm text-muted-foreground">Starts at {officialHostname(s.route)}. {s.caution.split(/(?<=\.)\s/)[0]}</p>
     <div className="mt-4"><KindBadge kind={s.route_kind} /></div><div className="mt-3"><ReviewBadge s={s} /><p className="mt-1 text-xs text-muted-foreground">{lastRead(s) ? `Source read: ${longDate(lastRead(s))}` : 'No source review recorded'}</p></div>
     <Link to="/cancel/$id" params={{ id: s.id }} className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold after:absolute after:inset-0">See the steps<span className="sr-only"> to cancel {s.name}</span> <ArrowUpRight className="h-4 w-4" /></Link>
