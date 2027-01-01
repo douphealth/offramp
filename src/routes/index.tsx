@@ -7,7 +7,6 @@ import { ServiceCard } from "@/components/site";
 import { useSaved } from "@/lib/saved";
 import { Button } from "@/components/ui/button";
 import { Feedback } from "@/components/feedback";
-import { trackExit } from "@/lib/analytics";
 import exitScene from "@/assets/offramp-exit-scene.jpg";
 
 export const Route = createFileRoute("/")({
@@ -55,8 +54,6 @@ function Index() {
   const list = useMemo(() => {
     return filterServices({ q, category: cat, kind, market, onlySaved, saved });
   }, [q, cat, kind, market, onlySaved, saved]);
-
-  useEffect(() => { if (!q.trim()) return; const timer = setTimeout(() => trackExit({ kind: list.length ? 'search' : 'no_result', message: q.slice(0,100) }), 1500); return () => clearTimeout(timer); }, [q, list.length]);
 
   const chip = (active: boolean) =>
     `rounded-md border border-border px-3.5 py-1.5 text-sm font-medium transition ${active ? "bg-primary text-primary-foreground" : "bg-card hover:bg-secondary"}`;

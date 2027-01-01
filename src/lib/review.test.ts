@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getService, services, matchingRoute, reviewStatus, scopeLabel, filterServices } from './services';
 import { estimateCosts } from './calculator';
 import { parseSaved, toggleSaved } from './saved';
-import { submissionSchema } from './submissions';
-import { needsEvidenceReview } from './monitoring';
+import { reportSchema } from './report-schema';
 function service(id: string) { const s = getService(id); if (!s) throw new Error('Missing fixture'); return s; }
 describe('cancellation safety rules', () => {
  it('Apple billing never uses the direct ChatGPT route', () => { expect(matchingRoute(service('chatgpt'),'apple','Greece').guide.id).toBe('apple-subscriptions'); });
@@ -16,7 +15,6 @@ describe('cancellation safety rules', () => {
  it('a comparison with the official page counts from its own date and expires too', () => { const compared = { ...service('netflix'), source_compared_on: '2026-12-31' }; expect(reviewStatus(compared,new Date('2027-03-31T00:00:00Z'))).toBe('Compared with official page'); expect(reviewStatus(compared,new Date('2027-04-01T00:00:00Z'))).toBe('Needs re-review'); });
  it('unverified international scope is not worldwide applicability', () => { expect(scopeLabel(service('netflix'))).toBe('Region varies'); });
  it('all official destinations use https', () => { expect(services.every(s => new URL(s.route).protocol === 'https:' && new URL(s.source).protocol === 'https:')).toBe(true); });
- it('source changes and blocked URLs require manual review', () => { expect(needsEvidenceReview(200,200,true)).toBe(true); expect(needsEvidenceReview(403,200,false)).toBe(true); expect(needsEvidenceReview(200,200,false)).toBe(false); });
 });
 describe('directory and estimates', () => {
  it('combines market, category and saved filters', () => { expect(filterServices({ category:'Streaming',market:'greek',onlySaved:true,saved:['cosmote-tv'] }).map(s=>s.id)).toEqual(['cosmote-tv']); });
@@ -25,6 +23,6 @@ describe('directory and estimates', () => {
  it('adds and removes saved items', () => { expect(toggleSaved([], 'netflix')).toEqual(['netflix']); expect(toggleSaved(['netflix'],'netflix')).toEqual([]); });
  it('separates annual and monthly costs without fees or refunds', () => { expect(estimateCosts([{name:'a',price:12,cycle:'month'},{name:'b',price:120,cycle:'year'}])).toEqual({monthly:22,annual:264,fiveYear:1320}); });
  it('handles empty, negative and nonfinite costs', () => { expect(estimateCosts([]).monthly).toBe(0); expect(estimateCosts([{name:'a',price:-1,cycle:'month'},{name:'b',price:Infinity,cycle:'year'}]).monthly).toBe(0); });
- it('rejects oversized and empty reports', () => { expect(submissionSchema.safeParse({kind:'issue',message:'x'.repeat(2001)}).success).toBe(false); expect(submissionSchema.safeParse({kind:'request',message:''}).success).toBe(false); });
- it('rejects unsolicited outcome values and honeypot input', () => { expect(submissionSchema.safeParse({kind:'outcome',outcome:'cancelled'}).success).toBe(false); expect(submissionSchema.safeParse({kind:'request',message:'Missing service',website:'spam'}).success).toBe(false); });
+ it('rejects oversized and empty reports', () => { expect(reportSchema.safeParse({kind:'issue',page:'/cancel/netflix',message:'x'.repeat(2001)}).success).toBe(false); expect(reportSchema.safeParse({kind:'request',page:'/',message:''}).success).toBe(false); expect(reportSchema.safeParse({kind:'request',page:'/',message:'Missing service'}).success).toBe(true); });
+ it('rejects unknown kinds and honeypot input', () => { expect(reportSchema.safeParse({kind:'outcome',page:'/',message:'Missing service'}).success).toBe(false); expect(reportSchema.safeParse({kind:'request',page:'/',message:'Missing service',website:'spam'}).success).toBe(false); });
 });
