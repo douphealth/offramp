@@ -33,9 +33,8 @@ use the editor.
 - Guide content lives in `src/data/services.json` and is read only through `src/lib/services.ts`; pages are data-driven so adding a service needs no new route.
 - Keep billing matching, review expiry, scope and catalogue filtering in `src/lib/services.ts` so all pages share the same safety rules.
 - Keep imported editorial reviews distinct from automated URL/source checks; automated monitoring writes alerts only, never published instructions.
-- Accept public feedback only through validated, same-origin, rate-limited server functions; submissions, source hashes and editorial queues are service-role-only, while nonpersonal evidence summaries are public.
-- Run evidence monitoring through the managed authenticated cron route with bounded batches; third-party failures create human review tasks rather than verified-content claims.
+- There is no database and no sign-in. Visitor messages go through `src/lib/inbox.server.ts` (validated, same-origin) to a private, rate-limited inbox (Cloudflare Worker "site-inbox").
 - Keep bookmarks device-local and treat them as untrusted optional storage; no visitor accounts are needed for public guides.
-- Journey measurement is opt-in and separate from explicitly submitted feedback, so browsing remains untracked by default.
+- Browsing is not measured. Only messages that a visitor sends on purpose leave the browser.
 - Generate the sitemap from catalogue records and the request origin; defer production canonicals until the owner chooses the canonical domain.
 - Scope homepage visual treatments under `.homepage` and keep decorative pointer motion CSS-driven with reduced-motion overrides so guide layouts and accessibility remain stable.

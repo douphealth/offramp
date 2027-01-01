@@ -5,9 +5,7 @@ import { getService, services, slugify, billingOptions, billingLabels, defaultBi
 import { KindBadge, Mark, ReviewBadge } from "@/components/site";
 import { useSaved } from "@/lib/saved";
 import { Button } from "@/components/ui/button";
-import { Feedback, Outcome } from "@/components/feedback";
-import { databaseConnected, readLinkEvidence, type LinkEvidence } from "@/lib/backend";
-import { trackExit } from "@/lib/analytics";
+import { Feedback } from "@/components/feedback";
 import { RenewalReminder, WrittenCancellation } from "@/components/guide-tools";
 import { SITE_ORIGIN, breadcrumb, guideDescription, guideTitle, pageHead, shortName } from "@/lib/site";
 
@@ -41,10 +39,8 @@ function Guide() {
   const { saved, toggle } = useSaved();
   const [billing, setBilling] = useState<Billing>(defaultBilling(s));
   const [region, setRegion] = useState(s.market === 'greek' ? 'Greece' : '');
-  const [linkEvidence, setLinkEvidence] = useState<LinkEvidence | null>(null);
   const [copyError, setCopyError] = useState('');
-  useEffect(() => { setDone([]); setBilling(defaultBilling(s)); setRegion(s.market === 'greek' ? 'Greece' : ''); setLinkEvidence(null); }, [s]);
-  useEffect(() => { let active = true; void readLinkEvidence(s.id).then((row) => { if (active) setLinkEvidence(row); }); return () => { active = false; }; }, [s.id]);
+  useEffect(() => { setDone([]); setBilling(defaultBilling(s)); setRegion(s.market === 'greek' ? 'Greece' : ''); }, [s]);
   const match = matchingRoute(s, billing, region);
   const guide = match.guide;
   const showSteps = match.supported;
@@ -71,12 +67,12 @@ function Guide() {
       <section className="mt-8 border-y border-border py-6">
         <h2 className="text-2xl font-extrabold">Who bills you?</h2>
         <p className="mt-1 text-sm text-muted-foreground">The steps below are for {billing === 'direct' ? `payments to ${shortName(s)} directly` : billing === 'partner' ? 'payments through another provider' : `payments through ${billingLabels[billing]}`}.{billingOptions(s).length > 1 ? ' Your receipt shows a different seller? Choose it here.' : ''}</p>
-        <div className="mt-4 flex flex-wrap gap-2">{billingOptions(s).map(b => <Button key={b} variant={billing === b ? 'default' : 'outline'} aria-pressed={billing === b} onClick={() => { setBilling(b); setDone([]); trackExit({ kind: "billing", service_id: s.id, billing: b }); }}>{b === 'direct' ? shortName(s) : billingLabels[b]}</Button>)}</div>
+        <div className="mt-4 flex flex-wrap gap-2">{billingOptions(s).map(b => <Button key={b} variant={billing === b ? 'default' : 'outline'} aria-pressed={billing === b} onClick={() => { setBilling(b); setDone([]); }}>{b === 'direct' ? shortName(s) : billingLabels[b]}</Button>)}</div>
         <details className="mt-4 text-sm"><summary className="cursor-pointer font-semibold">I’m not sure who bills me</summary><p className="mt-2 text-muted-foreground">Check the seller on your original receipt or the subscription section of your account. An Apple receipt means Apple; a Google Play receipt means Google Play. A card charge alone may not identify the subscription owner. Check other accounts if the subscription is missing. Never upload receipts or bank statements here.</p><p className="mt-2 text-muted-foreground">If you pay with PayPal, stopping its automatic payment does not necessarily end your merchant contract. Confirm cancellation with the merchant too.</p></details>
         <label className="mt-5 block text-sm font-semibold" htmlFor="guide-region">Billing region</label><select id="guide-region" value={region} onChange={e => { setRegion(e.target.value); setDone([]); }} className="mt-2 w-full rounded-md border border-border bg-card p-3 sm:w-72"><option value="">Choose region</option><option value="Greece">Greece</option><option value="US">United States</option><option value="Other">Other / region varies</option></select>
         <p className="mt-2 text-xs text-muted-foreground">Region selection does not imply a local legal or refund review. {s.market_label}.</p>
       </section>
-      <div className="sticky top-16 z-30 -mx-5 border-b border-border bg-background/95 px-5 py-4 backdrop-blur sm:static sm:mx-0 sm:px-0"><p className="mb-2 text-sm font-semibold">{billing === 'direct' ? `Paid to ${shortName(s)}` : billingLabels[billing]} · {region || 'Any region'}</p><div className="flex flex-wrap gap-2"><Button asChild size="lg" className="h-auto min-h-12 max-w-full whitespace-normal"><a href={match.destination} onClick={() => { trackExit({ kind: "outbound", service_id: s.id, billing }); }} target="_blank" rel="noopener noreferrer">{match.label}<ArrowUpRight /></a></Button><Button variant="outline" size="icon" title="Copy official link" aria-label="Copy official link" onClick={async () => { try { await navigator.clipboard.writeText(match.destination); setCopied(true); setCopyError(''); setTimeout(() => setCopied(false),1500); } catch { setCopyError('Copy unavailable. Open the official destination instead.'); } }}>{copied ? <Check /> : <Copy />}</Button></div><p className="mt-2 break-all font-mono text-xs text-muted-foreground">{officialHostname(match.destination)}</p><p role="status" className="text-sm">{copyError}</p></div>
+      <div className="sticky top-16 z-30 -mx-5 border-b border-border bg-background/95 px-5 py-4 backdrop-blur sm:static sm:mx-0 sm:px-0"><p className="mb-2 text-sm font-semibold">{billing === 'direct' ? `Paid to ${shortName(s)}` : billingLabels[billing]} · {region || 'Any region'}</p><div className="flex flex-wrap gap-2"><Button asChild size="lg" className="h-auto min-h-12 max-w-full whitespace-normal"><a href={match.destination} target="_blank" rel="noopener noreferrer">{match.label}<ArrowUpRight /></a></Button><Button variant="outline" size="icon" title="Copy official link" aria-label="Copy official link" onClick={async () => { try { await navigator.clipboard.writeText(match.destination); setCopied(true); setCopyError(''); setTimeout(() => setCopied(false),1500); } catch { setCopyError('Copy unavailable. Open the official destination instead.'); } }}>{copied ? <Check /> : <Copy />}</Button></div><p className="mt-2 break-all font-mono text-xs text-muted-foreground">{officialHostname(match.destination)}</p><p role="status" className="text-sm">{copyError}</p></div>
       <p className="mt-4 text-sm text-muted-foreground">{match.note}</p>
 
       {showSteps && <section className="mt-12">
@@ -113,11 +109,10 @@ function Guide() {
         <p className="uppercase tracking-wider text-foreground">Evidence & scope</p><div className="mt-2"><ReviewBadge s={guide} /></div>
         <a href={guide.source} target="_blank" rel="noopener noreferrer" className="mt-1 block break-words text-sm text-primary underline">{guide.source_title}</a>
         <p className="mt-2">{guide.source_compared_on ? `Steps compared with the text of this official page on ${longDate(guide.source_compared_on)}.` : guide.source_checked_on ? `Source recorded in the imported edition on ${longDate(guide.source_checked_on)}. The page could not be read again since, so open it to check for changes.${guide.source_link_updated_on ? ` The provider moved the page. The link was updated on ${longDate(guide.source_link_updated_on)}.` : ''}` : 'No review of the steps is recorded.'} Signed-in flow: not tested.</p>
-        <p className="mt-2">Link check: {linkEvidence ? new Date(linkEvidence.link_checked_at).toLocaleDateString('en-GB') : 'No automated result recorded'}. {linkEvidence?.needs_review ? 'Needs manual re-review.' : 'A working link does not verify the instructions.'}</p>
+        <p className="mt-2">Link check: No automated result recorded. A working link does not verify the instructions.</p>
         <p className="mt-2">Fees, notice periods, data retention and credits are only covered where stated. Confirm those details with your provider.</p>
       </section>
-      <section className="mt-8 border-t border-border pt-6"><h2 className="text-xl font-bold">Confirm the cancellation</h2><p className="mt-2 text-sm text-muted-foreground">Check the renewal status and end date in the billing provider’s account. Keep the confirmation email, cancellation reference, and any written fee or equipment-return terms. Ticking steps here or opening a link does not cancel anything.</p><Feedback kind="issue" serviceId={s.id} /></section>
-      {databaseConnected() && <Outcome key={`${s.id}-${billing}`} serviceId={s.id} billing={billing} />}
+      <section className="mt-8 border-t border-border pt-6"><h2 className="text-xl font-bold">Confirm the cancellation</h2><p className="mt-2 text-sm text-muted-foreground">Check the renewal status and end date in the billing provider’s account. Keep the confirmation email, cancellation reference, and any written fee or equipment-return terms. Ticking steps here or opening a link does not cancel anything.</p><Feedback key={`report-${s.id}`} kind="issue" /></section>
 
       {related.length > 0 && (
         <section className="mt-14">

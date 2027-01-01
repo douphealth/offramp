@@ -17,8 +17,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as CancelIdRouteImport } from './routes/cancel.$id'
 import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as ToolsCalculatorRouteImport } from './routes/tools/calculator'
-import { Route as ApiPublicCheckEvidenceRouteImport } from './routes/api/public/check-evidence'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as ApiPublicReportRouteImport } from './routes/api/public/report'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,14 +60,14 @@ const ToolsCalculatorRoute = ToolsCalculatorRouteImport.update({
   path: '/tools/calculator',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicCheckEvidenceRoute = ApiPublicCheckEvidenceRouteImport.update({
-  id: '/api/public/check-evidence',
-  path: '/api/public/check-evidence',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicReportRoute = ApiPublicReportRouteImport.update({
+  id: '/api/public/report',
+  path: '/api/public/report',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -80,8 +80,8 @@ export interface FileRoutesByFullPath {
   '/cancel/$id': typeof CancelIdRoute
   '/category/$slug': typeof CategorySlugRoute
   '/tools/calculator': typeof ToolsCalculatorRoute
-  '/api/public/check-evidence': typeof ApiPublicCheckEvidenceRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/report': typeof ApiPublicReportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -92,8 +92,8 @@ export interface FileRoutesByTo {
   '/cancel/$id': typeof CancelIdRoute
   '/category/$slug': typeof CategorySlugRoute
   '/tools/calculator': typeof ToolsCalculatorRoute
-  '/api/public/check-evidence': typeof ApiPublicCheckEvidenceRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/report': typeof ApiPublicReportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -105,8 +105,8 @@ export interface FileRoutesById {
   '/cancel/$id': typeof CancelIdRoute
   '/category/$slug': typeof CategorySlugRoute
   '/tools/calculator': typeof ToolsCalculatorRoute
-  '/api/public/check-evidence': typeof ApiPublicCheckEvidenceRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/report': typeof ApiPublicReportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -119,8 +119,8 @@ export interface FileRouteTypes {
     | '/cancel/$id'
     | '/category/$slug'
     | '/tools/calculator'
-    | '/api/public/check-evidence'
     | '/api/public/health'
+    | '/api/public/report'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -131,8 +131,8 @@ export interface FileRouteTypes {
     | '/cancel/$id'
     | '/category/$slug'
     | '/tools/calculator'
-    | '/api/public/check-evidence'
     | '/api/public/health'
+    | '/api/public/report'
   id:
     | '__root__'
     | '/'
@@ -143,8 +143,8 @@ export interface FileRouteTypes {
     | '/cancel/$id'
     | '/category/$slug'
     | '/tools/calculator'
-    | '/api/public/check-evidence'
     | '/api/public/health'
+    | '/api/public/report'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -156,8 +156,8 @@ export interface RootRouteChildren {
   CancelIdRoute: typeof CancelIdRoute
   CategorySlugRoute: typeof CategorySlugRoute
   ToolsCalculatorRoute: typeof ToolsCalculatorRoute
-  ApiPublicCheckEvidenceRoute: typeof ApiPublicCheckEvidenceRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicReportRoute: typeof ApiPublicReportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -218,18 +218,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/check-evidence': {
-      id: '/api/public/check-evidence'
-      path: '/api/public/check-evidence'
-      fullPath: '/api/public/check-evidence'
-      preLoaderRoute: typeof ApiPublicCheckEvidenceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
       fullPath: '/api/public/health'
       preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/report': {
+      id: '/api/public/report'
+      path: '/api/public/report'
+      fullPath: '/api/public/report'
+      preLoaderRoute: typeof ApiPublicReportRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -244,8 +244,8 @@ const rootRouteChildren: RootRouteChildren = {
   CancelIdRoute: CancelIdRoute,
   CategorySlugRoute: CategorySlugRoute,
   ToolsCalculatorRoute: ToolsCalculatorRoute,
-  ApiPublicCheckEvidenceRoute: ApiPublicCheckEvidenceRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicReportRoute: ApiPublicReportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

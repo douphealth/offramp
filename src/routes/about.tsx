@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { databaseConnected } from "@/lib/backend";
 import { REVIEW_DAYS, comparedCount, edition, lastRead, latestComparison, longDate, reviewStatus, services } from "@/lib/services";
 import { breadcrumb, pageHead } from "@/lib/site";
 
@@ -48,7 +47,7 @@ function About() {
         <div><dt className="font-bold text-foreground">Needs re-review</dt><dd>The last reading is more than {REVIEW_DAYS} days old.</dd></div>
         <div><dt className="font-bold text-foreground">Reference only</dt><dd>No reading of the steps is recorded. Use the official link.</dd></div>
       </dl>
-      <h2 className="mt-10 text-2xl font-extrabold">Corrections & accountability</h2><p className="mt-3 text-muted-foreground">{databaseConnected() ? "Issue reports enter a private queue. " : "The report form is switched off at the moment. "}Evidence alerts never automatically rewrite instructions. A person must approve a change before it is published. No reviewer or publisher is named yet. No universal fee, refund or notice-period claims are made.</p>
+      <h2 className="mt-10 text-2xl font-extrabold">Corrections & accountability</h2><p className="mt-3 text-muted-foreground">Each guide has a form to report an issue. Reports go to a private inbox that only the people who run Offramp can read, and never rewrite instructions automatically. A person must approve a change before it is published. No reviewer or publisher is named yet. No universal fee, refund or notice-period claims are made.</p>
       <h2 className="mt-10 text-2xl font-extrabold">Every guide and its source</h2>
       <ul className="mt-4 divide-y divide-border rounded-lg border border-ink bg-card">
         {services.map((s) => (
